@@ -69,8 +69,8 @@ If something looks different, look at it in light and in dark before you say it 
 - `main` takes pull requests only. [Contributing](CONTRIBUTING.md) says what one needs.
 - The version for Hermes is in `plugin.yaml`; build after you change it. The one for Pi Roam is in `pi-roam/package.json`,
   `pi-roam/plugin.json` and a heading in `pi-roam/CHANGELOG.md`.
-- Pi Roam installs from the branch `pi-roam`, which is that folder and nothing else. After a change to it is merged, someone
-  who may push runs `git subtree push --prefix pi-roam origin pi-roam` from `main`. Never commit to that branch directly.
+- Pi Roam installs from the branch `pi-roam`, which is that folder and nothing else. After a change to it is merged, the
+  branch is brought up to date with the two commands in [Contributing](CONTRIBUTING.md). Change nothing there directly.
 
 ## Words
 

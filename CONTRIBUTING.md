@@ -9,9 +9,15 @@ This page is about the plugin for Hermes. The one for Pi Roam is in [`pi-roam/`]
 [README](pi-roam/README.md) says how to check and test it. `src/recipe.js` and `examples/semaphore.json` have a copy there:
 change both, or a test fails.
 
-Pi Roam installs from the branch `pi-roam`, which holds that folder and nothing else. After a change to it is merged, bring
-the branch up to date from `main`: `git subtree push --prefix pi-roam origin pi-roam`. There is no `package.json` at the top
-on purpose: Hermes would offer to install Node packages for it.
+Pi Roam installs from the branch `pi-roam`, which holds that folder and nothing else. After a change to it is merged, put
+the folder as it is on `main` on top of that branch, with the version in the message:
+
+```bash
+git fetch origin
+git push origin "$(git commit-tree origin/main:pi-roam -p origin/pi-roam -m 'Skinner for Pi Roam 0.3.0')":refs/heads/pi-roam
+```
+
+There is no `package.json` at the top on purpose: Hermes would offer to install Node packages for it.
 
 There are no dependencies. You need Node 20.11 or newer.
 
