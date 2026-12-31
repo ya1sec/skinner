@@ -87,10 +87,10 @@ another computer by hand, replace or delete it by hand too.
 You need Pi Roam 1.12 or newer. On the Plugins page pick **Add plugin** and paste this address:
 
 ```
-git:github.com/ya1sec/skinner
+git:github.com/ya1sec/skinner@pi-roam
 ```
 
-Or in a terminal: `pi-roam plugin install git:github.com/ya1sec/skinner`. Either way it shows what it found and asks first.
+Or in a terminal: `pi-roam plugin install git:github.com/ya1sec/skinner@pi-roam`. Either way it shows what it found and asks first.
 
 Skinner is then in the + menu beside a chat, as Skins, and in Preferences. Installing alone changes nothing about how the
 app looks. [Its own page](pi-roam/README.md) says more.

@@ -16,6 +16,7 @@ test('the examples are understood whole, and everything in them can be read', ()
 test('the plugin for Pi Roam reads recipes with the same code, and has the same Semaphore', () => {
   for (const [here, there] of [['src/recipe.js', 'pi-roam/engine/recipe.js'], ['examples/semaphore.json', 'pi-roam/skins/semaphore.json']]) assert.ok(fs.readFileSync(at(here)).equals(fs.readFileSync(at(there))), there)
 })
+test('there is no package.json at the top, where Hermes would offer to install Node packages', () => assert.ok(!fs.existsSync(at('package.json'))))
 test('a recipe that has been through once comes out the same again', () => {
   for (const f of [...examples.map((f) => `examples/${f}`), 'test/fixtures/characters.json']) { const once = normalize(read(f)).recipe; assert.deepEqual(normalize(structuredClone(once)).recipe, once, f) }
 })

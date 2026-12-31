@@ -1,5 +1,0 @@
-{
-	"private": true,
-	"workspaces": ["pi-roam"],
-	"chord": { "plugins": ["pi-roam"] }
-}
