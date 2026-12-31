@@ -35,7 +35,7 @@ with `dev/hermes.mts` so your own stays as it is.
 - Add a test when you fix a bug that a test can catch.
 - No new dependencies.
 - Bring only code, pictures and fonts you may share. If they are not yours, say whose they are in [NOTICE](NOTICE.md).
-- An agent may write it with you. Read it and try it yourself before you send it.
+- An agent may write it with you; [AGENTS.md](AGENTS.md) is for it. Read it and try it yourself before you send it.
 - Do not change the thirteen skills copied from [ibelick/skills](https://github.com/ibelick/skills). Send those fixes to him.
 
 Recipes come from strangers, so what a recipe may do is kept small on purpose. If your change lets one do more, open an
