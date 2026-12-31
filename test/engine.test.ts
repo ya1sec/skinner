@@ -63,7 +63,7 @@ test("a recipe with nonsense in it still makes a skin, and none of it gets into 
 		{ inter: "/own/inter.woff2" },
 	);
 	for (const bad of ["undefined", "NaN", "example.com", "body {", "color: red"])
-		assert.ok(!new RegExp(`\\b${bad.replace(/[.{]/g, "\\$&")}`).test(css), `${bad} is in the stylesheet`);
+		assert.ok(!new RegExp(`\\b${bad.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")}`).test(css), `${bad} is in the stylesheet`);
 	assert.throws(() => skinCSS({}, { inter: "" }), /needs colors/);
 });
 
