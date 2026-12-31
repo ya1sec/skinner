@@ -8,21 +8,22 @@ body:
       description: A picture helps. Check that it shows no private chats.
     validations:
       required: true
-  - type: input
-    id: hermes
+  - type: dropdown
+    id: app
     attributes:
-      label: Hermes version
-      placeholder: 1.1.2
+      label: App
+      options:
+        - Hermes, redesign (1.x)
+        - Hermes, classic (0.23, or 1.x set to classic)
+        - Hermes, I am not sure which layout
+        - Pi Roam
     validations:
       required: true
-  - type: dropdown
-    id: layout
+  - type: input
+    id: version
     attributes:
-      label: Layout
-      options:
-        - Redesign (1.x)
-        - Classic (0.23, or 1.x set to classic)
-        - I am not sure
+      label: Version of the app
+      placeholder: Hermes 1.1.2, or Pi Roam 1.12.0
     validations:
       required: true
   - type: input
