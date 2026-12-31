@@ -20,8 +20,8 @@ the app. The icons drawn in that markup are from **[Pixelarticons](https://githu
 Halfmann, and **[Tabler Icons](https://github.com/tabler/tabler-icons)**, MIT, © 2020-2026 Paweł Kuna. The three licenses are in
 `states/LICENSES`.
 
-**The logo** is drawn after the girl in Hermes' artwork, who belongs to Nous Research. Skinner is a community plugin, not
-made or endorsed by them. The MIT license of this repository covers the code, not her.
+**The logo** is ours. Skinner is a community plugin, not made or endorsed by Nous Research, who make Hermes, or by Earendil
+Works, who make Pi Roam. The names and marks of both apps, which the pictures of them show, belong to them.
 
 **The pictures in `docs/examples/`** are ours. Toybox, the skin in two of them, is made after the look of [dusk.bot](https://dusk.bot).
 None of its code is in this repository. The four named `mockup` are drawings, not skins; `mockup-drafting.jpg` is drawn after the screens
