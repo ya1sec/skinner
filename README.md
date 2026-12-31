@@ -7,8 +7,8 @@ skins' format with [Skinner for Hermes](https://github.com/ya1sec/skinner), whic
 
 ## Use it
 
-1. On the Plugins page pick Add plugin and paste `git:github.com/ya1sec/skinner`, or in a terminal
-   `pi-roam plugin install git:github.com/ya1sec/skinner`. To work on it, install your copy of the repository instead.
+1. On the Plugins page pick Add plugin and paste `git:github.com/ya1sec/skinner@pi-roam`, or in a terminal
+   `pi-roam plugin install git:github.com/ya1sec/skinner@pi-roam`. To work on it, install this folder instead.
 2. In a session, open the + menu beside the chat and pick Skins. Or run "Make or change a skin" from the command menu.
 
 Installing alone changes nothing. The panel is also in Preferences under Skins, where it does everything but talk to an
