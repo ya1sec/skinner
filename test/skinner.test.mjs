@@ -13,6 +13,9 @@ const examples = fs.readdirSync(at('examples')).filter((f) => f.endsWith('.json'
 test('the examples are understood whole, and everything in them can be read', () => {
   for (const f of examples) { const { recipe, notes } = normalize(read(`examples/${f}`)); assert.deepEqual(notes, [], f); assert.deepEqual(hardToRead(recipe), [], f) }
 })
+test('the plugin for Pi Roam reads recipes with the same code, and has the same Semaphore', () => {
+  for (const [here, there] of [['src/recipe.js', 'pi-roam/engine/recipe.js'], ['examples/semaphore.json', 'pi-roam/skins/semaphore.json']]) assert.ok(fs.readFileSync(at(here)).equals(fs.readFileSync(at(there))), there)
+})
 test('a recipe that has been through once comes out the same again', () => {
   for (const f of [...examples.map((f) => `examples/${f}`), 'test/fixtures/characters.json']) { const once = normalize(read(f)).recipe; assert.deepEqual(normalize(structuredClone(once)).recipe, once, f) }
 })

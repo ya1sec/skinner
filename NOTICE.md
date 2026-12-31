@@ -20,6 +20,9 @@ the app. The icons drawn in that markup are from **[Pixelarticons](https://githu
 Halfmann, and **[Tabler Icons](https://github.com/tabler/tabler-icons)**, MIT, © 2020-2026 Paweł Kuna. The three licenses are in
 `states/LICENSES`.
 
+**[Inter](https://github.com/rsms/inter)**, by Rasmus Andersson and the Inter Project Authors, is in `pi-roam/fonts/` under the
+SIL Open Font License, which is beside it.
+
 **The logo** is ours. Skinner is a community plugin, not made or endorsed by Nous Research, who make Hermes, or by Earendil
 Works, who make Pi Roam. The names and marks of both apps, which the pictures of them show, belong to them.
 

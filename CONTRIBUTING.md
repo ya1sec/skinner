@@ -5,6 +5,10 @@ build something that will not go in.
 
 ## Work on it
 
+This page is about the plugin for Hermes. The one for Pi Roam is in [`pi-roam/`](pi-roam), and its
+[README](pi-roam/README.md) says how to check and test it. `src/recipe.js` and `examples/semaphore.json` have a copy there:
+change both, or a test fails.
+
 There are no dependencies. You need Node 20.11 or newer.
 
 ```bash
@@ -37,8 +41,8 @@ What you send in is shared under the [MIT license](LICENSE) of this repository.
 
 ## Problems and ideas
 
-If a skin looks wrong somewhere, [open an issue](https://github.com/ya1sec/skinner/issues/new/choose) with your Hermes
-version, which layout you use, and the recipe, saved from the menu on the skin. Found a way to misuse Skinner? Report it
+If a skin looks wrong somewhere, [open an issue](https://github.com/ya1sec/skinner/issues/new/choose) with the
+app you use and its version, in Hermes also the layout, and the recipe, saved from the menu on the skin. Found a way to misuse Skinner? Report it
 [in private](SECURITY.md) instead.
 
 Be kind to each other. Comments that are not will be removed.

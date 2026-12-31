@@ -84,7 +84,18 @@ another computer by hand, replace or delete it by hand too.
 
 ### Pi Roam
 
-Finished, but not out yet. It will be a plugin of its own for Pi Roam 1.12 or newer, installed with one command.
+You need Pi Roam 1.12 or newer. On the Plugins page pick **Add plugin** and paste this address:
+
+```
+git:github.com/ya1sec/skinner
+```
+
+Or in a terminal: `pi-roam plugin install git:github.com/ya1sec/skinner`. Either way it shows what it found and asks first.
+
+Skinner is then in the + menu beside a chat, as Skins, and in Preferences. Installing alone changes nothing about how the
+app looks. [Its own page](pi-roam/README.md) says more.
+
+**Update and remove** it on the Plugins page, or with `pi-roam plugin update` and `pi-roam plugin remove` and the same address.
 
 ## Make a skin
 
@@ -142,11 +153,22 @@ In Pi Roam:
 
 ## Work on it
 
-This repository holds the plugin for Hermes. There are no dependencies. `src/` is the source; `node build.mjs` turns it into the files Hermes and the agent use.
+The plugin for Hermes is the repository itself, and the one for Pi Roam is the folder [`pi-roam/`](pi-roam). They share the
+recipe and the code that reads it.
+
+For Hermes there are no dependencies. `src/` is the source; `node build.mjs` turns it into the files Hermes and the agent use.
 
 ```bash
 node build.mjs
 node --test test/skinner.test.mjs
+```
+
+For Pi Roam, in `pi-roam/`:
+
+```bash
+npm install --ignore-scripts
+npm run check
+npm test
 ```
 
 [Contributing](CONTRIBUTING.md) says what a pull request needs, [How it works](docs/how-it-works.md) explains the parts, and

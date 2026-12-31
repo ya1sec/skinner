@@ -1,5 +1,8 @@
 # How it works
 
+This is about the plugin for Hermes. The one for Pi Roam reads the same recipes with an engine of its own:
+[its README](../pi-roam/README.md) says how.
+
 ```
 something you like  ->  your agent  ->  recipe (data)  ->  engine  ->  a Hermes theme
 ```
