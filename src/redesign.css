@@ -1,0 +1,133 @@
+/* Hermes' redesigned layout: 1.x, on by default there. Values first: its --portal-* tokens feed everything else.
+   Never define one of them from a --ui-* variable; Hermes defines those from these, and a loop makes both invalid. */
+:root[data-shell='portal'][data-custom-skin] {
+  /* Ground: the window is the panel, the workspace is one sheet of page lying on it */
+  --portal-skin-window: var(--sk-panel); --portal-surface-canvas: var(--sk-panel); --portal-surface-stage: var(--sk-ground); --portal-surface-stage-veil: var(--sk-ground); --portal-surface-stage-veil-conversation: var(--sk-ground);
+  --portal-sidebar-background: var(--sk-panel); --portal-sidebar-panel-background: var(--sk-panel); --portal-page-background: var(--sk-ground); --portal-page-sidebar-background: var(--sk-ground);
+  --portal-surface-elevated: var(--sk-lift); --portal-surface-floating: var(--sk-lift); --portal-surface-floating-hover: var(--sk-i6);
+  --portal-surface-card: var(--sk-card); --portal-settings-card: var(--sk-card); --portal-surface-collection: var(--sk-card); --portal-welcome-card: var(--sk-card); --portal-surface-card-inline: var(--sk-card); --portal-surface-alert: var(--sk-i4); --portal-stroke-alert: transparent;
+  --portal-composer-fill: var(--sk-lift); --portal-composer-prompt-ink: var(--sk-i45); --portal-composer-cta-fill: var(--sk-go); --portal-composer-cta-ink: var(--sk-on-go);
+  /* Ink does what blue did */
+  --portal-raw-accent: var(--sk-ink); --portal-raw-accent-on: var(--sk-ground); --portal-raw-accent-ink-light: var(--sk-ink); --portal-raw-accent-ink-dark: var(--sk-ink);
+  --portal-surface-brand: var(--sk-ink); --portal-text-on-brand: var(--sk-ground); --portal-text-brand: var(--sk-ink); --portal-surface-brand-selected: var(--sk-i8); --portal-surface-brand-card: var(--sk-i4); --portal-focus-ring-color: var(--sk-focus);
+  --portal-text-primary: var(--sk-ink); --portal-text-secondary: var(--sk-i68); --portal-text-tertiary: var(--sk-i56); --portal-text-quaternary: var(--sk-i56); --portal-text-chrome: var(--sk-i68); --portal-page-description-ink: var(--sk-i68); --portal-breadcrumb-ink: var(--sk-i56);
+  --portal-surface-selected: var(--sk-i8); --portal-surface-row-hover: var(--sk-i6); --portal-surface-skeleton: var(--sk-i6);
+  --portal-surface-chrome: transparent; --portal-surface-chrome-hover: var(--sk-i6); --portal-surface-chrome-pressed: var(--sk-i8); --portal-status-chip-fill: transparent;
+  --portal-panel-action: var(--sk-i6); --portal-panel-action-hover: var(--sk-i8); --portal-surface-control: var(--sk-i6); --portal-surface-control-hover: var(--sk-i8); --portal-surface-control-pressed: var(--sk-i12); --portal-surface-field: var(--sk-i6); --portal-surface-select: var(--sk-i6); --portal-surface-keycap: var(--sk-i6); --portal-stroke-keycap: transparent; --portal-surface-scrim: var(--sk-dim);
+  --portal-surface-control-toggled: var(--sk-i12); --portal-settings-section-ink: var(--sk-i68); --portal-settings-link: var(--sk-i6);
+  --portal-stroke-hairline: var(--sk-edge); --portal-stroke-divider: var(--sk-edge); --portal-stroke-edge: var(--sk-edge); --portal-settings-divider: var(--sk-edge); --portal-stroke-control: var(--sk-i12); --portal-stroke-field: color-mix(in srgb, var(--sk-ink) 20%, transparent); --portal-stroke-strong: color-mix(in srgb, var(--sk-ink) 20%, transparent); --portal-stroke-floating: var(--sk-edge); --portal-stroke-floating-menu: var(--sk-edge); --portal-stroke-selected: transparent;
+  --portal-status-online: var(--sk-ok); --portal-status-pending: var(--sk-warn); --portal-status-attention: var(--sk-warn); --portal-status-error-ink: var(--sk-bad); --portal-text-danger: var(--sk-bad);
+  --portal-tray-unread-icon: var(--sk-ink); --portal-tray-unread-bg: var(--sk-i8); --portal-tray-read-icon: var(--sk-i56); --portal-tray-read-bg: var(--sk-i6); --portal-badge-neutral-fill: var(--sk-i6); --portal-badge-neutral-ink: var(--sk-i68);
+  --portal-rail-fill-hover: var(--sk-i6); --portal-rail-fill-selected: var(--sk-i8); --portal-rail-ink: var(--sk-i68); --portal-nav-brand-ink: var(--sk-ink); --portal-nav-ink: var(--sk-i68); --portal-nav-ink-active: var(--sk-ink); --portal-nav-count-ink: var(--sk-i56); --portal-nav-fill-hover: var(--sk-i6); --portal-nav-fill-selected: var(--sk-i8); --portal-nav-handle-hover: var(--sk-i12); --portal-nav-collapse-outline: transparent; --portal-nav-collapse-tint: var(--sk-i4);
+  --portal-tab-ink: var(--sk-i68); --portal-tab-ink-active: var(--sk-ink); --portal-tab-count-ink: var(--sk-i56); --portal-tab-underline-active: var(--sk-ink); --portal-tab-underline-hover: var(--sk-i12);
+  --artwork-paint: none; --artwork-stage-noise: none;
+
+  /* Shape */
+  --portal-radius-chip: var(--sk-r6); --portal-radius-control: var(--sk-r10); --portal-radius-card: var(--sk-r12); --portal-radius-tile: var(--sk-r14); --portal-radius-sheet-card: var(--sk-r14); --portal-radius-surface: var(--sk-r10); --portal-radius-floating: var(--sk-r14); --portal-radius-panel: var(--sk-r14); --portal-radius-composer: var(--sk-r22); --portal-radius-connector-card: var(--sk-r14); --portal-radius-composer-control: var(--sk-r18); --portal-radius-frame: var(--sk-r14); --portal-radius-settings-card: var(--sk-r14); --portal-radius-settings-link: var(--sk-r10); --portal-radius-settings-nav-row: var(--sk-r10); --portal-radius-settings-search: min(17px, var(--sk-k)); --portal-radius-tray-count: var(--sk-r8); --portal-radius-tray-badge: var(--sk-r10); --radius-scalar: 1;
+  --portal-shadow-floating: var(--sk-pop); --portal-shadow-composer: none; --portal-shadow-settings-link: none; --portal-shadow-workspace: var(--sk-under); --portal-shadow-workspace-highlight: none;
+
+  /* Type: one face, quiet weights; headings are the same words, larger */
+  --portal-type-ui-size: var(--sk-f14); --portal-type-section-size: var(--sk-f14); --portal-type-body-size: var(--sk-f14); --portal-type-compact-size: var(--sk-f13); --portal-type-meta-size: var(--sk-f12); --portal-type-caption-size: var(--sk-f12); --portal-type-chip-size: var(--sk-f12); --portal-type-micro-size: var(--sk-f12); --portal-type-keycap-size: var(--sk-f11); --portal-type-composer-size: calc(var(--sk-read) * 1.0714); --portal-conversation-body-size: calc(var(--sk-read) * var(--chat-text-scale, 1));
+  --portal-font-display: var(--sk-title); --portal-font-body: var(--sk-sans); --portal-font-mono: var(--sk-mono); --portal-font-signal: var(--sk-sans);
+  --portal-weight-display: var(--sk-hw); --portal-weight-light: var(--sk-w4); --portal-weight-regular: var(--sk-w4); --portal-weight-medium: var(--sk-w5); --portal-weight-semibold: var(--sk-w6); --font-weight-normal: var(--sk-w4); --font-weight-medium: var(--sk-w5);
+  --portal-type-display-xl-size: calc(var(--sk-f14) * 2.000); --portal-type-display-md-size: calc(var(--sk-f14) * 1.857); --portal-type-display-lg-size: calc(var(--sk-f14) * 1.714); --portal-type-display-sm-size: calc(var(--sk-f14) * 1.286); --portal-type-tray-title-size: calc(var(--sk-f14) * 1.571); --portal-settings-h1-line: 2.25rem; --portal-tracking-title: var(--sk-ttrack); --portal-tracking-overview: var(--sk-ttrack); --portal-tracking-display: var(--sk-ttrack); --portal-tracking-loading-headline: var(--sk-ttrack); --portal-tracking-ui: var(--sk-track); --portal-tracking-chip: var(--sk-track); --portal-tracking-caption: var(--sk-track);
+
+  /* The list: a plain row for every agent, the chosen chat filled */
+  --portal-sidebar-wordmark-size: 1.25rem; --portal-sidebar-wordmark-line: 1.75rem; --portal-sidebar-wordmark-tracking: var(--sk-ttrack); --portal-sidebar-caption-tracking: var(--sk-track); --portal-sidebar-row-weight: var(--sk-w4); --portal-sidebar-action-weight: var(--sk-w5);
+  --portal-sidebar-hover: var(--sk-i6); --portal-sidebar-press: var(--sk-i8); --portal-sidebar-chat-ink: var(--sk-i68); --portal-sidebar-row-selected: var(--sk-i8); --portal-sidebar-row-selected-shadow: none; --portal-sidebar-row-selected-rule: transparent; --portal-sidebar-row-hover-rule: var(--sk-i12);
+  --portal-sidebar-action: var(--sk-i6); --portal-sidebar-action-key: transparent; --portal-sidebar-action-rim: var(--sk-i8); --portal-sidebar-count-fill: transparent; --portal-sidebar-card: var(--sk-i6);
+  --portal-sidebar-machine-fill: transparent; --portal-sidebar-agent-inset: 0rem; --portal-sidebar-machine-pad: 0rem; --portal-sidebar-agent-radius: var(--sk-r12); --portal-sidebar-agent-pad-block: .5rem; --portal-sidebar-agent-gap: .625rem;
+  --portal-sidebar-agent-fill: linear-gradient(transparent, transparent); --portal-sidebar-agent-fill-open: linear-gradient(transparent, transparent); --portal-sidebar-agent-fill-bot: linear-gradient(var(--sk-i8), var(--sk-i8)); --portal-sidebar-agent-rule: transparent; --portal-sidebar-agent-rule-open: transparent; --portal-sidebar-agent-rule-bot: transparent; --portal-sidebar-agent-hover: var(--sk-i6); --portal-sidebar-agent-shadow: 0 0 transparent; --portal-sidebar-agent-texture-opacity: 0; --portal-sidebar-agent-subtitle: var(--sk-i56); --portal-sidebar-agent-subtitle-open: var(--sk-i56);
+
+  &[data-hermes-glass] body { background: var(--sk-panel) !important; }
+  [data-zone-pane='sessions'] { position: relative; } [data-zone-pane='sessions']::after { content: ''; position: absolute; z-index: 2; inset: 0 0 0 auto; width: 1px; background: var(--sk-edge); pointer-events: none; }
+  --composer-width: 45rem; --sk-top: -1px; --sk-top-end: 0px;
+  :is([data-chat-surface], [data-slot='composer-dock']) { --portal-conversation-width: 46.5rem; }
+  :is([data-slot='aui_thread-content'], [data-room-transcript]) { --dt-user-bubble: color-mix(in srgb, var(--sk-mine) var(--user-bubble-keep, 100%), transparent) !important; }
+  /* The wrapper is already as wide as the words, so the limit goes there; on the bubble it would be a share of itself */
+  [data-slot='aui_user-bubble-actions']:not(#_) { max-width: min(76%, 34rem); }
+  [data-slot='aui_user-message-root'] .composer-human-message:has(~ [data-slot='aui_user-prompt-pin']):not(#_) { padding-inline-end: 34px; }
+  [data-slot='aui_user-message-root'] .composer-human-message { max-width: 100%; padding: calc(7px * var(--sk-s)) 14px; border: 0; border-radius: var(--sk-b); background: var(--sk-sheen) var(--sk-mine); color: var(--sk-on-mine); }
+  [data-tree-group][data-zone-pane='workspace'] > [data-panel-header] [role='tab'] { flex: 0 1 auto; max-inline-size: 17rem; border-radius: var(--sk-r16); }
+  [data-slot='portal-status-bar'] :is(button, span) { font-weight: var(--sk-w4); } [data-slot='portal-status-bar'] button:not([class*='approval-mode']) { color: var(--sk-i68); } [data-slot='portal-status-bar'] button:hover { color: var(--sk-ink); }
+
+  .portal-agent-outline { display: none; }
+  .portal-sidebar .portal-machine-status :is(.portal-status-value, .portal-status-more) { color: var(--sk-i56); }
+  [data-zone-tabstrip] [role='tab'] > .pane-tab-content > span:first-child:not(:last-child, :has(svg, img, [class*='rounded-full'], .portal-row-mark)) { margin: 0; } [data-zone-tabstrip] [role='tab'] > .pane-tab-content > span:first-child:not(:has(svg, img, [class*='rounded-full'], .portal-row-mark)) + [data-slot='pane-tab-label'] { padding-inline-start: 0; }
+  .portal-section-count { padding-inline: 4px; color: var(--sk-i56); font-weight: var(--sk-w5); }
+  .portal-new-session { border-radius: var(--sk-r14); } .portal-new-session > button { border-radius: 0 !important; }
+  .portal-new-session .portal-kbd { gap: 2px; } .portal-new-session .portal-kbd [data-slot='kbd'] { width: auto; min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  .portal-nav-wing-badge { border-radius: var(--sk-r8); } .portal-nav-brand { font-size: var(--sk-f15); letter-spacing: -.01em; }
+  .chat-agent-chip-name { font-weight: var(--sk-w5); }
+  /* Two or more characters side by side, never in rings */
+  [data-avatar-stack] { gap: 3px; } [data-avatar-stack] > span { margin: 0; background: none; box-shadow: none; }
+
+  /* Buttons are fills, not outlines */
+  :is(button, a)[data-size][data-variant]:is([data-variant='secondary'], [data-variant='outline']):not(#_) { border-color: transparent; border-radius: min(17px, var(--sk-k)); box-shadow: none; } :is(button, a)[data-size][data-variant]:is([data-variant='secondary'], [data-variant='outline'])[data-size]:focus-visible:not(#_) { box-shadow: 0 0 0 2px var(--sk-focus) !important; }
+  /* Pages: cards have an edge, labels keep their case */
+  [data-overlay-surface][data-page-surface] [data-glass-raised]:not(#_) { border: var(--sk-line) solid var(--sk-edge) !important; box-shadow: var(--sk-under) !important; }
+  :is(.portal-card, .catalog-developer, .page-stage [data-slot='empty-state'], [data-page-surface] [data-slot='empty-state']):not(.portal-card *) { box-shadow: 0 0 0 var(--sk-line) var(--sk-edge), var(--sk-under); }
+  .library-thumb-missing { color: var(--sk-i68); }
+  :is(.library-table-card th, .library-tag, [class*='-eyebrow']) { text-transform: none; letter-spacing: var(--sk-track); }
+  :is(.conn-search, .settings-home-search):not(#_) { border-color: transparent; border-radius: min(17px, var(--sk-k)); }
+  [data-slot='segmented-control']:not(#_) { gap: 2px; padding: 2px; border: 0; box-shadow: none; border-radius: var(--sk-r14); background: var(--sk-i6); } [data-slot='segmented-control'] > button:not(#_) { min-height: 26px; border: 0; border-radius: var(--sk-r12); box-shadow: none; font-weight: var(--sk-w4); color: var(--sk-i68); } [data-slot='segmented-control'] > button:is([aria-pressed='true'], [aria-checked='true'], [data-state='on'], [data-active='true']):not(#_) { background: var(--sk-knob); color: var(--sk-ink); box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
+
+  /* The picture in a tab keeps its distance from the name; the plus sits on the name's line */
+  [data-zone-tabstrip] span:has(> [data-slot='chat-agent-tab-avatar']):not(#_) { margin: 0 8px 0 0; } [data-zone-tabstrip] [role='tablist'] button:is([aria-label='New session tab'], [aria-label='New chat tab']):not(#_) { align-self: center; margin-block: 0; }
+  /* A notice's own artwork steps back */
+  .portal-usage-offer:not(#_)::before { filter: grayscale(1); opacity: .35; }
+  /* The message box */
+  [data-slot='composer-fade']:not(#_) { border-radius: 0; }
+  $BOX button:last-of-type[class*='size-9'], $BOX [data-slot='tooltip-trigger'][data-size^='icon'] { border-radius: var(--sk-k); }
+  .portal-composer-edge { display: none; }
+  [data-portal-composer] [data-slot='composer-surface'] { padding-bottom: 7px; border: 0 !important; box-shadow: 0 0 0 var(--sk-line) var(--sk-edge), var(--sk-rest) !important; }
+  [data-portal-composer] [data-slot='composer-fade'] { padding: 0 !important; }
+  /* What waits above it is a card of its own, as wide as the box and one gap away */
+  [data-redesigned-composer] [data-slot='composer-status-stack']:not(#_) { padding: 1px 5px 8px; } [data-redesigned-composer] [data-slot='composer-status-stack']:not(#_) > div { margin: 0; border: 0; border-radius: var(--sk-r16); }
+  [data-portal-composer] [data-slot='composer-surface']:not(#_) { border-radius: var(--sk-r22); }
+  /* A question from the bot: one left edge for its title, its command and its reason */
+  [data-slot='tool-approval-card']:not(#_) { padding: 14px 16px 16px; } [data-slot='tool-approval-card'] :is([data-slot='tool-approval-why']):not(#_) { padding: 10px 0 0; line-height: var(--sk-l18); }
+  kbd { box-shadow: none !important; }
+  /* No stock artwork: the page is the page */
+  :is(.portal-page-hero, .portal-page-hero-scrim, .discovery-tray-wing, .discovery-tray-grain) { display: none; }
+  :is(.agent-management-machine, .agent-management-role):not(#_) { text-transform: none; letter-spacing: 0; font-family: inherit; } .agent-management-machine:not(#_) { padding-inline: 8px; border-radius: min(17px, var(--sk-k)); background: var(--sk-i6); box-shadow: none; color: var(--sk-i68); font-weight: var(--sk-w4); } .agent-management-role:not(#_) { font-size: var(--sk-f14); }
+  .agent-open-chat:not(#_) { border-radius: min(17px, var(--sk-k)); }
+  .discovery-tray-count:not(#_) { background: var(--sk-i6); color: var(--sk-i68); }
+  /* A room has many voices, so yours is plain ink; its message box is the same box */
+  [data-room-surface]:not(#_) { --portal-conversation-width: 46.5rem; }
+  [data-room-message='user'] .composer-human-message:not(#_) { max-width: 76%; padding: calc(7px * var(--sk-s)) 14px; border: 0; border-radius: var(--sk-b); background: var(--sk-you); color: var(--sk-on-you); line-height: var(--sk-l22); } [data-room-message='user'] .composer-human-message :is(.aui-md, .aui-md *):not(#_) { color: inherit; }
+  [data-room-composer]:not(#_) { padding-bottom: 12px; } [data-room-composer-surface]:not(#_) { padding: 0; border-radius: var(--sk-r22); box-shadow: 0 0 0 var(--sk-line) var(--sk-edge), var(--sk-rest) !important; } [data-room-composer-edge]:not(#_) { display: none; }
+  [data-room-composer-grid]:not(#_) { align-items: center; padding: 8px; column-gap: 8px; } [data-room-composer-grid] textarea:not(#_) { min-height: 36px !important; padding: 8px 0; }
+  [data-room-composer-grid] > button:not(#_) { width: 36px; min-width: 36px; height: 36px; padding: 0; border-radius: var(--sk-r18); } [data-room-composer-grid] > button[data-variant='ghost']:not(#_) { background: none; }
+  .room-composer-send:not(#_) { justify-content: center; background: var(--sk-ink) !important; color: var(--sk-ground) !important; } .room-composer-send:disabled:not(#_) { background: var(--sk-i6) !important; color: var(--sk-i45) !important; } .room-composer-send .room-composer-send-label:not(#_) { display: none; } .room-composer-send svg:not(#_) { color: inherit; }
+  /* Settings: the section is the card, so its rows lie flat inside it */
+  .portal-card [data-slot='settings-row']:not(.portal-row-bleed-hover)::before { content: none; } .portal-card :is([data-slot='settings-row'], [data-slot='settings-row'] ~ *, [data-slot='list-row'], .scroll-mt-6):not(#_) { margin: 0; padding-inline: 0; border-radius: 0; background: none; box-shadow: none; } .portal-card [data-slot='settings-row'] + [data-slot='settings-row']:not(#_) { border-top: var(--sk-line) solid var(--sk-edge); }
+  .agent-settings-group > :is(h2, h3) + *:not(#_) { margin-top: 12px; } .global-settings-disclosure:not(#_) { border-radius: var(--sk-r14); box-shadow: 0 0 0 var(--sk-line) var(--sk-edge), var(--sk-under); }
+  [data-overlay-surface] [class*='artwork'] [class*='badge'], [class*='backdrop'] [class*='badge'] { text-transform: none; }
+  [data-slot='dialog-footer']:not(#_) { background: var(--sk-ground); }
+  /* A narrow chat keeps the name above the words, never on them */
+  @container (max-width: 1000px) { [data-chat-surface] [data-slot='aui_thread-content']:not(#_) { padding-top: 48px; } [data-slot='chat-agent-chip-anchor'][data-placement='floating']::before { content: ''; position: absolute; z-index: -1; top: -12px; left: -8px; width: calc(100cqw - 8px); height: 64px; pointer-events: none; background: linear-gradient(var(--sk-ground) 65%, transparent); } }
+  /* Tools beside the chat: the sheet's top edge continues the line under the chat's tabs */
+  $TOOL > [data-zone-body] > div:not([style*='hidden']):not(#_) { position: relative; z-index: 2; }
+  :is([data-slot='files-pane'], [data-slot='review-pane']) [data-slot='pane-section-header']:not(#_) { align-items: center; height: auto; min-height: 0; padding: 10px 10px 10px 16px !important; } [data-slot='pane-section-header'] [data-slot='button']:not(#_) { margin: 0; }
+  [data-slot='pane-title']:not(#_) { row-gap: 0; } [data-slot='pane-title'] [data-slot='panel-label']:not(#_) { font: var(--sk-w6) var(--sk-f14)/var(--sk-l20) var(--sk-sans); letter-spacing: var(--sk-track); } [data-slot='pane-title'] [data-slot='pane-subtitle']:not(#_) { font-size: var(--sk-f12); line-height: var(--sk-l18); margin-top: 0; }
+  [class*='portal-overview'] :is([class*='kind'], [class*='badge'], [class*='meta']) { text-transform: none; }
+  [data-slot='agent-heading']:not([data-drop-hover='true'], #_) { background: none; box-shadow: none; }
+  /* The overview: the whole character, no frame around it */
+  .portal-overview-orb:not(#_) { overflow: visible; border: 0; border-radius: 0; box-shadow: none; } .portal-overview-orb::after { content: none; } .portal-overview-orb-tile { clip-path: none; }
+  .overview-pane button[data-variant='default'], [class*='portal-overview'] button[data-variant='default'] { border-radius: min(17px, var(--sk-k)); }
+  /* The model list: one search field, two quiet buttons */
+  .mp-bar:not(#_) { gap: 6px; } .mp-search:not(#_) { height: 34px; padding: 0 12px !important; border: 0 !important; border-radius: min(17px, var(--sk-k)); background: var(--sk-i6); box-shadow: none; outline: none; } .mp-search:has(:focus-visible):not(#_) { box-shadow: var(--sk-ring) !important; } .mp-search-input:not(#_) { height: 34px; padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  .mp-anchor:not(#_), .mp-control:not(#_) { height: 34px; } .mp-control:not(#_) { border-color: transparent; border-radius: min(17px, var(--sk-k)); background: none; color: var(--sk-i68); font-weight: var(--sk-w4); } .mp-control:is(:hover, [data-state='open'], [data-applied='true']):not(#_) { background: var(--sk-i6); color: var(--sk-ink); }
+  [data-slot='clarify-inline']:not(#_) { border-radius: var(--sk-r24); } [data-slot='clarify-inline'] textarea:not(#_) { padding: 7px 12px; line-height: var(--sk-l20); }
+  /* Nobody has spoken yet: the character waits in the middle of the page */
+  [data-slot='aui_thread-content']:not(:has([data-slot='aui_message-group'], [data-message-id]))::before { content: ''; position: absolute; inset: 0; width: 72px; height: 72px; margin: auto; pointer-events: none; background: var(--sk-face-idle, none) center / contain no-repeat; animation: sk-arrive .3s .25s both; }
+  [data-chat-landing='true'] [data-slot='aui_thread-content']::before { translate: 0 -92px; } [data-chat-landing='true']:has([data-slot='composer-above'] > *) [data-slot='aui_thread-content']::before { content: none !important; }
+  [data-portal-composer] [data-slot='composer-surface']:is(:hover, :focus-within) { box-shadow: 0 0 0 var(--sk-line) color-mix(in srgb, var(--sk-ink) 20%, transparent), var(--sk-rest) !important; }
+}
+/* Hermes draws the bar beside a quote itself here; one is enough */
+.aui-md blockquote:not(#_) { border: 0; }
+/* A panel's tab: its icon, and the cross in the icon's place while you point at it */
+[data-slot='pane-tab'][data-closeable]:not([data-vertical], :hover, #_) > [data-slot='pane-tab-close'], [data-slot='pane-tab'][data-closeable]:not([data-vertical], :hover, #_) > [data-slot='pane-tab-close'] button { opacity: 0 !important; } [data-slot='pane-tab'][data-closeable]:not([data-vertical], #_):hover .tab-key-hint-icon { opacity: 0; } $TOOL [data-slot='pane-tab'][data-closeable]:not([data-vertical], #_) { padding-right: 4px; }
+$TOOL [data-slot='pane-tab'][data-closeable]:not([data-vertical], #_) .tab-key-hint-icon > span { margin-inline: 2px 0; }
+[role='menuitem'] > svg.text-current:not(#_) { opacity: .64; }

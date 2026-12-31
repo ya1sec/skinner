@@ -1,0 +1,11 @@
+{
+  "skinner": 1, "name": "Picnic", "feels": "Green cloth, cream paper, and a small animal for everyone at the table",
+  "colors": {
+    "accent": "bot",
+    "light": { "ground": "#fbf8ef", "ink": "#24302a", "panel": "#eef1e2", "theirs": "#eeeadb", "quiet": 0.7 },
+    "dark": { "ground": "#17201b", "ink": "#f3efe1", "panel": "#111814", "theirs": "#223029", "quiet": 0.7 }
+  },
+  "type": { "sans": "Nunito", "mono": "system-mono", "size": 15, "weight": 450, "strong": 700, "titleSize": 26, "titleWeight": 700 },
+  "shape": { "radius": 16, "bubble": 20, "edge": 0.12, "line": 1, "buttons": "pill", "controls": "outlined", "primary": "accent", "active": "fill", "title": "plain", "depth": "soft" },
+  "space": 1.1, "chat": { "mine": "bubble", "theirs": "bubble" }, "motion": "springy", "faces": "toys", "paper": "dots"
+}

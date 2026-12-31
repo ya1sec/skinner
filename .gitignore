@@ -1,0 +1,23 @@
+.DS_Store
+.env*
+*.log
+__pycache__/
+node_modules/
+.claude/
+
+# Photographs the developer tools take
+shots/
+states/shots/
+
+# Kept on the machine: films and their scenes, experiments, notes to self
+film/
+experiments/
+private/
+*.mp4
+*.mov
+*.webm
+*.blend
+*.blend1
+*.exr
+*.vdb
+*.npy

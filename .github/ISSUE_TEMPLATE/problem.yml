@@ -1,0 +1,38 @@
+name: Something is wrong
+description: A skin looks off, or Skinner does not do what it should
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A picture helps. Check that it shows no private chats.
+    validations:
+      required: true
+  - type: input
+    id: hermes
+    attributes:
+      label: Hermes version
+      placeholder: 1.1.2
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      options:
+        - Redesign (1.x)
+        - Classic (0.23, or 1.x set to classic)
+        - I am not sure
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Computer
+      placeholder: macOS 26, Windows 11, Ubuntu 26.04
+  - type: textarea
+    id: recipe
+    attributes:
+      label: The recipe
+      description: Save it from the menu on the skin and paste it here.
+      render: json

@@ -1,0 +1,4 @@
+{
+  "classic": [["chat", "Chat"], ["chat2", "Reply"], ["working", "Working"], ["approval", "Approval"], ["question", "Question"], ["error", "Error"], ["ctx", "Menu"], ["file", "File open"], ["settings", "Settings"], ["empty", "New chat"]],
+  "redesign": [["chat", "Chat"], ["chat2", "Reply"], ["working", "Working"], ["approval", "Approval"], ["question", "Question"], ["error", "Error"], ["ctx", "Menu"], ["file", "Panel"], ["agents", "Agents"], ["settings", "Settings"], ["empty", "New chat"]]
+}

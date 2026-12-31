@@ -1,0 +1,14 @@
+{
+  "name": "Semaphore",
+  "feels": "A quiet white desk; the only color is the small signal of whoever is working",
+  "rules": ["Text is one size and two weights: 400 to read, 500 to name", "Four strengths of one black do the ranking, never size", "Every card, button and field wears the same half-pixel edge and two pixels of shadow", "Corners step down as things nest: message box, sheet, card, row, button", "Color belongs to agents and live things; buttons are white or black", "One black button in view"],
+  "from": [{ "title": "A canvas of our own for agent tools: white sheets, one hairline, small signs" }],
+  "colors": {
+    "accent": "fixed",
+    "light": { "ground": "#ffffff", "ink": "#1e1e1f", "accent": "#0190fe", "panel": "#f8f8f8", "card": "#ffffff", "lift": "#ffffff", "mine": "#f3f3f3", "onMine": "#1e1e1f", "theirs": "#f6f6f6", "asked": "#ffffff", "inset": "#f7f7f7", "field": "#ffffff", "knob": "#ffffff", "focus": "#0190fe", "toggle": "#0190fe", "link": "#0068c2", "good": "#1e7a47", "warn": "#a65600", "bad": "#c4320a" },
+    "dark": { "ground": "#141416", "ink": "#e9e9ea", "accent": "#0190fe", "panel": "#0e0e10", "card": "#1b1b1e", "lift": "#1f1f22", "mine": "#28282b", "onMine": "#e9e9ea", "theirs": "#1f1f22", "asked": "#1b1b1e", "inset": "#141416", "field": "#1f1f22", "knob": "#3a3a3e", "focus": "#0190fe", "toggle": "#0190fe", "link": "#6cbcff", "good": "#7fd6a4", "warn": "#f5b566", "bad": "#ff8f75" }
+  },
+  "type": { "sans": "Inter", "mono": "system-mono", "size": 13, "reading": 14, "weight": 400, "strong": 500, "tracking": 0, "titleSize": 24, "titleWeight": 500 },
+  "shape": { "radius": 11, "bubble": 16, "edge": 0.09, "line": 0.5, "buttons": "round", "controls": "filled", "primary": "ink", "active": "fill", "title": "plain", "depth": "paper", "sheets": true },
+  "chat": { "mine": "bubble", "theirs": "plain" }, "space": 1, "motion": "quiet", "faces": "marks", "icons": "line", "paper": "plain"
+}

@@ -1,0 +1,16 @@
+/* Agents as small signals of up to nine squares: only when a recipe says faces: marks. The drawings come from faces.js. */
+$MAIN [data-zone-tabstrip] [data-slot='pane-tab'][data-active='true']:not([data-tree-tab^='plugin-workspace'])::before { content: ''; position: static; inset: auto; flex: none; width: 12px; height: 12px; background: var(--sk-face) center / contain no-repeat; opacity: 1; }
+$MAIN [data-zone-tabstrip] [data-slot='pane-tab'][data-active='true']:not([data-tree-tab^='plugin-workspace']) { padding-left: 10px; }
+$WORK::before { content: ''; flex: none; width: 12px; height: 12px; margin-inline: 1px 2px; background: var(--sk-face-busy) center / contain no-repeat; }
+[data-slot='aui_intro'] .brand-wing { display: none; }
+[data-slot='aui_intro']::before { content: ''; display: block; width: 36px; height: 36px; margin: 0 auto 20px; background: var(--sk-face-idle, var(--sk-face)) center / contain no-repeat; }
+/* In a list the mark sits on a small tile of its own; whole numbers of pixels keep its squares sharp */
+[data-slot='agent-orb'][data-avatar-index]:not(#_) { border-radius: 28%; background: var(--sk-lift); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); }
+[data-slot='agent-orb'][data-avatar-index]:not(#_)::after { inset: 0; mask-size: 43% 43%; }
+/* A chat nobody has spoken in: the mark waits, small, above the message box */
+[data-chat-surface] [data-slot='aui_thread-content']:not(#_)::before { width: 30px; height: 30px; }
+[data-chat-surface][data-chat-landing='true'] [data-slot='aui_thread-content']:not(#_)::before { content: none; }
+[data-chat-surface][data-chat-landing='true'] [data-slot='composer-root']:not(#_)::before { content: ''; position: absolute; inset: auto 0 calc(100% + 20px); width: 30px; height: 30px; margin-inline: auto; border: 0; border-radius: 0; background: var(--sk-face-idle, var(--sk-face)) center / contain no-repeat; box-shadow: none; opacity: 1; filter: none; pointer-events: none; }
+/* Every answer is signed: the mark, then the name */
+[data-shell] [data-slot='aui_response-group']:not([data-room-surface] *)::before { content: var(--sk-bot-name, 'Hermes'); display: block; height: 20px; margin-bottom: 2px; padding-left: 20px; background: var(--sk-face) 0 50% / 12px 12px no-repeat; color: var(--sk-ink); font-size: var(--sk-f13); line-height: 20px; font-weight: var(--sk-w5); }
+[data-shell] [data-slot='aui_response-group']:not([data-room-surface] *):has($WORK, .glyph-spinner)::before { background-image: var(--sk-face-busy); } [data-shell] [data-slot='aui_response-group']:not([data-room-surface] *) $WORK::before { content: none; }

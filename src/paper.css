@@ -1,0 +1,62 @@
+/* Depth "paper", in the redesign: the ground runs under everything that lists, and what you work on is a sheet lying on it.
+   Only one shadow exists. Things that sit on the sheet wear it; things that are part of the sheet wear nothing. */
+--portal-sidebar-pin-row: 2rem; --portal-sidebar-chat-fill-gap: .125rem; --portal-row-panel: 2rem; --portal-sidebar-branch-row: 1.875rem; --portal-sidebar-inset: 1.25rem; --portal-sidebar-bleed: .625rem; --portal-sidebar-chats-pad: .125rem;
+--portal-sidebar-agent-pad-block: .3125rem; --portal-sidebar-wordmark-size: var(--sk-f15); --portal-sidebar-wordmark-line: 1.5rem; --portal-sidebar-wordmark-tracking: 0;
+--portal-sidebar-action: var(--sk-lift); --portal-sidebar-action-rim: var(--sk-i6); --portal-sidebar-chat-radius: var(--sk-r10); --portal-radius-control: var(--sk-r10);
+--portal-sidebar-background: transparent; --portal-sidebar-panel-background: transparent; --portal-shadow-workspace: none; --portal-radius-composer: var(--sk-r18);
+--portal-sidebar-chat-row: 2rem; --portal-sidebar-head-top: .5625rem; --portal-sidebar-head-bottom: 1.4375rem; --portal-sidebar-head-start: 1.375rem; --portal-sidebar-head-end: .75rem;
+
+/* The one sheet */
+[data-slot='layout-tree']:not(#_) { border-color: transparent; background: none; } [data-slot='layout-tree']:not(#_)::before, [data-slot='layout-tree']:not(#_)::after { content: none; }
+[data-tree-group][data-zone-pane]:not([data-zone-pane='sessions'], #_) { border-radius: var(--sk-r14); background: var(--sk-ground); }
+[data-tree-group][data-zone-pane]:not([data-zone-pane='sessions'], #_)::after { content: ''; position: absolute; z-index: 40; background: none; inset: 0; border: 1px solid var(--sk-i6); border-radius: inherit; pointer-events: none; }
+[data-zone-pane='sessions']::after { content: none !important; }
+[data-tree-group][data-zone-pane]:not([data-zone-pane='sessions']) > [data-panel-header]:not(#_) { padding-inline: 12px; } [data-tree-group][data-zone-pane] > [data-panel-header]::after, [data-zone-tabstrip]::after { content: none !important; }
+/* Whatever opens beside or under the chat is a second sheet, a finger's width away */
+[data-tree-group][data-zone-pane][data-window-top]:not([data-zone-pane='sessions'], [data-tree-group='grp-main'], #_) { margin-inline-start: 8px; } [data-tree-group][data-zone-pane]:not([data-window-top], #_) { margin-block-start: 8px; }
+[data-tree-group][data-zone-pane]:not([data-zone-pane='sessions'], #_) > * > div:has(> [class*='overflow-auto']) { margin: 0; border-radius: 0; background: none; box-shadow: none; }
+
+/* The list */
+[data-slot='gateway-heading']:not(#_) { background: var(--sk-panel); }
+.portal-sidebar .portal-usage-offer:not(#_) { border-radius: var(--sk-r14); background: var(--sk-lift); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); } .portal-sidebar .portal-usage-offer:not(#_)::before { content: none; }
+.portal-sidebar-head:not(#_) { align-items: center; }
+.portal-sidebar-head button:not(#_, .portal-new-session *) { background: transparent !important; box-shadow: none !important; } .portal-sidebar-head button:not(#_, .portal-new-session *):hover { background: var(--sk-i6) !important; color: var(--sk-ink); }
+.portal-new-session:not(#_) { border-radius: var(--sk-r10); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); }
+.portal-agent-orb.portal-agent-avatar:not(#_) { width: 28px; height: 28px; }
+
+/* Every answer is signed, so what floats over the chat is only a small tile: press it for the agent */
+.chat-agent-chip:not(#_) { width: 28px; height: 28px; justify-content: center; padding: 0; border: 0; border-radius: var(--sk-r10); background: var(--sk-lift); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); } .chat-agent-chip:hover:not(#_) { background: linear-gradient(var(--sk-i4), var(--sk-i4)), var(--sk-lift); } .chat-agent-chip-name { display: none; }
+.chat-agent-chip-avatar:not(#_) { width: 20px; height: 20px; } :is(.chat-agent-chip, [data-slot='chat-agent-tab-avatar']) [data-slot='agent-orb'][data-avatar-index]:not(#_) { background: none; box-shadow: none; } :is(.chat-agent-chip, [data-slot='chat-agent-tab-avatar']) [data-slot='agent-orb'][data-avatar-index]:not(#_)::after { mask-size: 12px 12px; }
+@container (min-width: 780px) { [data-chat-surface] [data-slot='aui_thread-content']:not(#_) { padding-top: 8px; } [data-slot='chat-agent-chip-anchor'][data-placement='floating']:not(#_) { inset: 8px auto auto 24px; } [data-slot='chat-agent-chip-anchor'][data-placement='floating']:not(#_)::before { content: none; } }
+
+/* The message box, on the same left and right edge as the words above it */
+[data-chat-surface]:not(#_) { --portal-conversation-width: 45rem; } [data-chat-surface] [data-slot='composer-dock']:not(#_) { --portal-conversation-column: min(42.5rem, 100cqw - 2 * var(--portal-conversation-gutter) - 2 * var(--portal-conversation-inset)); }
+[data-portal-composer] [data-slot='composer-surface']:not(#_) { border-radius: var(--sk-r18); } [data-portal-composer] [data-slot='composer-trailing-actions'] button[data-variant='default']:not(#_) { width: 30px; min-width: 30px; height: 30px; margin: 3px; border-radius: var(--sk-r10); }
+/* A question and its answer keep the same distance as two turns do */
+[data-slot='aui_turn-pair']:not(#_) { gap: 12px; } [data-slot='aui_message-group']:not(#_) { padding-bottom: 0; } $THEIRS:not(#_) { width: 100%; max-width: 100%; }
+
+/* What asks for you, or hands you something, is a card on the sheet */
+:is([data-slot='tool-approval-card'], [data-slot='clarify-inline'], [data-slot='aui_changed-files']):not(#_) { background: var(--sk-card); border-radius: var(--sk-r14); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); }
+/* A table is ruled paper: hairlines, no gray */
+[data-slot='aui_assistant-message-content'] .aui-md $TABLE:not(#_) { width: calc(100% - 2px); margin-inline: 1px; border-radius: var(--sk-r12); background: var(--sk-card) !important; box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); } [data-slot='aui_assistant-message-content'] $TABLE tbody tr:not(#_) { border: 0; box-shadow: 0 -.5px 0 var(--sk-edge); }
+
+/* Dialogs: one sheet with one corner, quiet buttons at its foot, tiles picked by their own outline */
+[data-slot='dialog-content']:not(#_) { border-radius: var(--sk-r16); } [data-slot='dialog-content'] img[class*='rounded-t']:not(#_) { border-radius: var(--sk-r16) var(--sk-r16) 0 0; }
+[data-slot='dialog-footer']:not(#_) { border-color: transparent; padding-top: 12px; box-shadow: -2px 0 0 var(--sk-ground), 2px 0 0 var(--sk-ground); } [data-slot='dialog-footer'] > button:not(#_) { height: 34px; min-height: 34px; } [data-slot='dialog-footer'] > button[data-variant='ghost']:not(#_, :focus-visible) { background: var(--sk-lift); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest) !important; }
+.portal-orb-grid:not(#_) { border-color: transparent; background: none; } .portal-orb-grid-item:not(#_) { border-radius: var(--sk-r12); } div:has(> [data-slot='segmented-control']):has([data-slot='agent-orb-picker']):not(#_) { border-color: var(--sk-edge); border-radius: var(--sk-r14); }
+
+/* Tool calls: a quiet list you can still read. Failure and the running one stand out by themselves. */
+[data-tool-steps]:not(#_) { gap: 0; } [data-tool-steps] [data-slot='disclosure-row']:not(#_) { min-height: 26px; align-items: center; }
+[data-slot='aui_assistant-message-content'] > .aui-md:not(#_, :first-child) { margin-top: 10px; } [data-slot='aui_turn-work-summary'] + *:not(#_) { margin-top: 8px; } [data-slot='aui_turn-work-summary'] + * [data-slot='aui_assistant-message-content'] > .aui-md:first-child:not(#_) { margin-top: 0; }
+.glyph-spinner:not(#_) { width: 11px; height: 11px; min-width: 0; border: 1.5px solid var(--sk-i12, var(--sk-i10)); border-top-color: var(--sk-i68); border-radius: 50%; animation: sk-turn .8s linear infinite; } .glyph-spinner__strip { display: none; } @keyframes sk-turn { to { rotate: 360deg; } } @media (prefers-reduced-motion: reduce) { .glyph-spinner:not(#_) { animation: none; } }
+[data-tool-row][data-file-edit]:not(#_) { width: calc(100% - 2px); margin: 4px 1px 6px; border: 0; border-radius: var(--sk-r12); background: var(--sk-card); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); }
+[data-tool-row][data-file-edit]:not(#_) { --ui-diff-add-border: transparent; --ui-diff-remove-border: transparent; --ui-diff-add-background: color-mix(in srgb, var(--sk-ok) 8%, transparent); --ui-diff-remove-background: color-mix(in srgb, var(--sk-bad) 8%, transparent); }
+/* What you can do with an answer waits in a line of its own under it, on the same edge as the words, so nothing ever covers anything */
+[data-slot='aui_assistant-message-root']:last-child > div:has([data-slot='aui_msg-actions']):not(#_) { order: 2; height: 32px; } [data-slot='aui_assistant-message-root']:last-child [data-slot='aui_msg-actions']:not(#_) { position: relative; inset: 0 auto auto -7px; justify-content: flex-start; } [data-slot='aui_assistant-message-root']:last-child div:has(> [data-slot='aui_msg-actions']):not(#_) { justify-content: flex-start; height: 32px; } [data-slot='aui_msg-actions'] button:not(#_, :hover) { background: none !important; box-shadow: none !important; }
+[data-slot='aui_msg-actions'] > div:not(#_) { background: none; } [data-slot='aui_assistant-message-content'] $TABLE td > code:first-child:not(#_) { margin-inline-start: -4px; }
+.portal-chrome-button:is([aria-current='page'], [aria-pressed='true']):not(#_) { box-shadow: none; }
+/* Panels beside the chat: no line under a second header, and room above the first control */
+[data-slot='pane-section-header']:not(#_) { border-bottom: 0; box-shadow: none; } [data-slot='review-pane'] > .\@container:not(#_) { padding-top: 2px; }
+/* An opened tool: one card with a well in it, not a box in a box */
+[data-tool-row][data-tool-open]:not([data-file-edit], #_) { width: calc(100% - 2px); margin: 4px 1px 6px; border: 0; border-radius: var(--sk-r12); background: var(--sk-card); box-shadow: 0 0 0 max(.5px, var(--sk-line)) var(--sk-edge), var(--sk-rest); }
+[data-tool-row][data-tool-open]:not([data-file-edit], #_) [data-slot='tool-entry-body'] { padding: 0 8px 8px; } [data-tool-row][data-tool-open]:not([data-file-edit], #_) [data-slot='tool-entry-body'] > div { border: 0; border-radius: var(--sk-r8); background: var(--sk-inset); } [data-tool-row][data-tool-open]:not([data-file-edit], #_) > * { border-color: transparent; box-shadow: none; }

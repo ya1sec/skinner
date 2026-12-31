@@ -1,0 +1,8 @@
+/* Bots as pixel characters: only when a recipe says faces: toys. The pictures come from faces.js. */
+$MAIN [data-zone-tabstrip] [data-slot='pane-tab'][data-active='true']:not([data-tree-tab^='plugin-workspace'])::before { content: ''; position: static; inset: auto; flex: none; width: 24px; height: 24px; background: var(--sk-face) center / contain no-repeat; opacity: 1; }
+$MAIN [data-zone-tabstrip] [data-slot='pane-tab'][data-active='true']:not([data-tree-tab^='plugin-workspace']) { padding-left: 10px; }
+:is([data-slot='aui_response-loading'], [data-slot='aui_turn-activity'][data-state='active'])::before { content: ''; flex: none; width: 28px; height: 28px; background: var(--sk-face-busy) center / contain no-repeat; transform-origin: 50% 100%; animation: sk-lean 3.2s ease-in-out infinite; }
+@keyframes sk-lean { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+[data-slot='aui_intro'] .brand-wing { display: none; }
+[data-slot='aui_intro']::before { content: ''; display: block; width: 96px; height: 96px; margin: 0 auto 14px; background: var(--sk-face-idle, var(--sk-face)) center / contain no-repeat; transform-origin: 50% 85%; animation: sk-breathe 4.4s ease-in-out infinite; }
+@keyframes sk-breathe { 50% { transform: scale(.986, 1.022); } }

@@ -1,0 +1,11 @@
+# The same bytes on every computer: a test compares files byte for byte
+* -text
+# Built or copied, so GitHub folds them away in a pull request and leaves them out of the language count
+desktop/plugin.js linguist-generated
+skills/skinner/check.mjs linguist-generated
+skills/skinner/recipe.md linguist-generated
+src/states.json linguist-generated
+src/icons.json linguist-generated
+states/** linguist-vendored
+skills/** linguist-vendored
+skills/skinner/** -linguist-vendored

@@ -1,0 +1,53 @@
+/* Buttons, fields, menus, switches. The engine says these twice: the redesign's own rules are more specific. */
+/* ==== controls ==== */
+/* Buttons are filled pills that give a little */
+:is([data-slot='button'], button[data-variant]):is([data-variant='default'], [data-variant='secondary'], [data-variant='outline'], [data-variant='destructive'], [data-variant='chip'], [data-variant='text'], [data-variant='ghost']):not([data-size^='icon'], [data-size='inline'], [data-size='micro']) { border-radius: var(--sk-k); font-weight: var(--sk-w5); letter-spacing: var(--sk-track); }
+button[data-variant][data-size^='icon'] { border-radius: var(--sk-k); }
+button[data-variant] { transition: background-color calc(.12s * var(--sk-m)), color calc(.12s * var(--sk-m)), scale calc(.2s * var(--sk-m)) var(--sk-spring) !important; }
+button[data-variant]:active { scale: .96; transition-duration: calc(.12s * var(--sk-m)), calc(.12s * var(--sk-m)), calc(.16s * var(--sk-m)) !important; }
+:is(button, a, [role='button'], [role='tab']):focus-visible { outline: none; box-shadow: var(--sk-ring) !important; }
+button[data-variant='default'][data-size='sm'], button[data-variant='secondary'][data-size='sm'], button[data-variant='text'][data-size='sm'], button[data-variant='ghost'][data-size='sm'], button[data-variant='destructive'][data-size='sm'] { min-height: 28px; padding: 4px 12px; font-size: var(--sk-f13); line-height: var(--sk-l18); }
+button[data-variant][data-size='default'] { min-height: calc(32px * var(--sk-s)); padding-inline: 14px; font-size: var(--sk-f14); line-height: var(--sk-l20); }
+button[data-variant='default']:hover { background: color-mix(in srgb, var(--sk-ink) 86%, var(--sk-ground)); }
+button[data-variant='default']:disabled { background: color-mix(in srgb, var(--sk-ink) 15%, transparent); color: color-mix(in srgb, var(--sk-ink) 30%, transparent); opacity: 1; }
+button[data-variant='secondary'], button[data-variant='outline'] { background: color-mix(in srgb, var(--sk-ink) 7%, transparent); box-shadow: none; }
+button[data-variant='secondary']:hover, button[data-variant='outline']:hover { background: color-mix(in srgb, var(--sk-ink) 11%, transparent); }
+button[data-variant='text'] { color: var(--sk-i68); text-decoration: none !important; } button[data-variant='text']:hover { background: var(--sk-i6); color: var(--sk-ink); }
+
+/* Fields are filled too */
+:is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger'], [data-slot='searchable-select-trigger']) { min-height: calc(34px * var(--sk-s)); padding-inline: 12px; border: 0 !important; border-radius: var(--sk-r12); background: var(--sk-i6) !important; box-shadow: none !important; font-size: var(--sk-f14); }
+:is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger'], [data-slot='searchable-select-trigger']):hover { background: var(--sk-i8) !important; }
+:is([data-slot='input'], [data-slot='textarea']):focus { box-shadow: var(--sk-ring) !important; }
+div[class*='border-b']:has(> input):not([data-slot='sidebar'] *, [data-slot='command-input-wrapper']) { height: 34px; padding-inline: 12px; border: 0 !important; border-radius: min(17px, var(--sk-k)); background: var(--sk-i6) !important; box-shadow: none !important; opacity: 1; } div[class*='border-b']:has(> input) input { font-size: var(--sk-f14); }
+[data-slot='switch'] { border-color: transparent !important; } [data-slot='switch'][data-state='unchecked'] { background: color-mix(in srgb, var(--sk-ink) 15%, transparent) !important; }
+[data-slot='switch'][data-state='checked'] { background: var(--sk-blue) !important; }
+[data-slot='switch-thumb'] { background: #fff !important; }
+
+/* Menus: 14 outside, 10 inside, a shadow by day and a lighter gray at night */
+$MENU { padding: 6px !important; border: 0 !important; border-radius: var(--sk-r14); background: var(--sk-lift) !important; box-shadow: var(--sk-pop), 0 0 0 var(--sk-line) var(--sk-edge) !important; backdrop-filter: none !important; font-size: var(--sk-f14); }
+$ITEM { min-height: calc(32px * var(--sk-s)); padding: 6px 8px !important; border-radius: var(--sk-r10); font-size: var(--sk-f14); line-height: var(--sk-l18); gap: 8px; }
+$ITEM:is([data-highlighted], [data-kb-active], [data-state='open'], :hover) { background: var(--sk-i6) !important; }
+$ITEM[data-variant='destructive'] { color: var(--ui-red); }
+$ITEM span:not([data-slot='badge']) { font-size: inherit; line-height: inherit; }
+:is([data-slot='dropdown-menu-separator'], [data-slot='context-menu-separator'], [data-slot='select-separator']) { height: .5px; margin: 4px 8px !important; background: var(--sk-i12); }
+:is([data-slot='dropdown-menu-label'], [data-slot='select-label'], [data-slot='context-menu-label']) { padding: 6px 8px 4px !important; font: var(--sk-w5) var(--sk-f12)/var(--sk-l16) var(--sk-sans); letter-spacing: var(--sk-track); text-transform: none; color: var(--sk-i56); }
+[data-slot='dropdown-menu-search'] { padding: 0 !important; margin-bottom: 4px; border: 0 !important; box-shadow: none !important; } [data-slot='dropdown-menu-search'] :is(div, input) { border: 0 !important; box-shadow: none !important; background: transparent !important; } [data-slot='dropdown-menu-search'] input { height: 32px; padding: 0 10px; border-radius: var(--sk-r10); background: var(--sk-i6) !important; font-size: var(--sk-f14); }
+[data-slot='dropdown-menu-search'] + :is([data-slot='dropdown-menu-separator'], [role='separator']) { display: none; }
+[data-slot='badge'] { border: 0; border-radius: var(--sk-r6); padding: 1px 5px; background: var(--sk-i6); font: var(--sk-w5) var(--sk-f11)/var(--sk-l14) var(--sk-sans); letter-spacing: var(--sk-track); text-transform: none; color: var(--sk-i68); }
+[data-slot='popover-content'], [data-slot='composer-completion-drawer'] { border: 0; border-radius: var(--sk-r14); background: var(--sk-lift); box-shadow: var(--sk-pop), 0 0 0 var(--sk-line) var(--sk-edge); backdrop-filter: none; }
+[data-slot='composer-completion-drawer'] { padding: 6px; } [data-slot='composer-completion-drawer'] button { min-height: calc(32px * var(--sk-s)); padding: 6px 8px; border-radius: var(--sk-r10); font-size: var(--sk-f14); } [data-slot='composer-completion-drawer'] button span { font-size: inherit; line-height: var(--sk-l20); }
+/* One of a few: a filled track, the chosen one lifted */
+div[class*='inline-grid']:has(> button[aria-pressed]) { gap: 2px; padding: 2px; border-radius: min(14px, var(--sk-k)); background: var(--sk-i6); }
+div[class*='inline-grid'] > button[aria-pressed] { min-height: 24px; padding: 0 12px; border-radius: min(12px, max(0px, var(--sk-k) - 2px)); font-size: var(--sk-f13); line-height: var(--sk-l24); font-weight: var(--sk-w4); color: var(--sk-i68); }
+div[class*='inline-grid'] > button[aria-pressed='true'] { background: var(--sk-knob); color: var(--sk-ink); box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
+button[class*='rounded-full'][class*='border-(--ui-stroke'][class*='px-3']:not(:has(kbd, [data-slot='kbd'])) { border-color: transparent; background: var(--sk-i6); font-size: var(--sk-f13); line-height: var(--sk-l18); color: var(--sk-i68); }
+button[class*='rounded-full'][class*='border-(--ui-stroke-secondary)'][class*='bg-(--ui-bg-tertiary)'][class*='px-3'] { background: var(--sk-ink); color: var(--sk-ground); }
+/* Choosing a character: the chosen one stands on a tile */
+[data-slot='dialog-content'] button:has(> svg[data-bot-face], > * > svg[data-bot-face]) { border-radius: var(--sk-r12); } [data-slot='dialog-content'] button[class~='ring-1'] { background: var(--sk-i8); box-shadow: none; }
+[data-slot='tooltip-content'] { padding: 4px 8px; border: 0; border-radius: var(--sk-r8); background: var(--sk-lift); color: var(--sk-ink); box-shadow: var(--sk-float), 0 0 0 var(--sk-line) var(--sk-edge); font-size: var(--sk-f12); line-height: var(--sk-l16); } [data-slot='tooltip-arrow'] { display: none; }
+
+/* Code keeps Hermes' colors, brought into reach of the ground it sits on */
+.shiki { filter: var(--sk-code); }
+/* Hermes fades the work trace to 67%; quiet text is already the lightest that reads, so a fade on top of it does not */
+[data-conversation-scaffold]:not(#_) { opacity: 1; }
+.approval-mode-off { color: var(--sk-warn-on) !important; }
